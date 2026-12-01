@@ -14,6 +14,7 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 ### Fixed
 
 - Fixed the layout, keyboard accessibility and selected state of the icon display modes of the payment method and issuer fields ([#77](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/77)).
+- Fixed translations being loaded before `init` on the form admin pages by the payment method and issuer fields ([#76](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/76)).
 
 ## [4.14.0] - 2026-11-18
 

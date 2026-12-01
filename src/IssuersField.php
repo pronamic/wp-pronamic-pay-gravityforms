@@ -73,7 +73,14 @@ class IssuersField extends GF_Field_Select {
 		}
 
 		// Choices.
-		if ( isset( $this->formId ) ) {
+		/*
+		 * The instance registered as field type is constructed without properties on
+		 * `plugins_loaded`, it has no choices of its own. Loading the feeds at that
+		 * moment would load translations before `init`.
+		 *
+		 * @link https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/76
+		 */
+		if ( [] !== $properties && isset( $this->formId ) ) {
 			$this->set_choices( $this->formId );
 		}
 

@@ -6,6 +6,15 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Changed
+
+- Changed the markup of the icon display modes of the payment method and issuer fields to the Gravity Forms choice markup and moved the inline styles to a stylesheet. Custom CSS for `.gfield_radio li` may need to be adjusted.
+- The first payment method is now selected by default in the icon display modes, unless the field has a placeholder.
+
+### Fixed
+
+- Fixed the layout, keyboard accessibility and selected state of the icon display modes of the payment method and issuer fields ([#77](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/77)).
+
 ## [4.14.0] - 2026-11-18
 
 ### Added

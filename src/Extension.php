@@ -144,7 +144,81 @@ class Extension extends AbstractPluginIntegration {
 
 		\add_action( 'gform_post_payment_completed', $this->fulfill_order( ... ) );
 
+		// Payment fields style.
+		$asset = include \plugin_dir_path( __DIR__ ) . 'assets/dist/payment-fields.asset.php';
+
+		\wp_register_style(
+			'pronamic-pay-gravityforms-payment-fields',
+			\plugins_url( 'assets/dist/payment-fields.css', __DIR__ ),
+			[],
+			$asset['version']
+		);
+
+		\wp_style_add_data( 'pronamic-pay-gravityforms-payment-fields', 'rtl', 'replace' );
+
+		\add_action( 'gform_enqueue_scripts', $this->enqueue_payment_fields_style( ... ) );
+		\add_action( 'enqueue_block_assets', $this->enqueue_block_editor_style( ... ) );
+		\add_filter( 'gform_preview_styles', $this->preview_styles( ... ), 10, 2 );
+
 		$this->maybe_display_confirmation();
+	}
+
+	/**
+	 * Check if form has a payment field that displays icons.
+	 *
+	 * @param array $form Form.
+	 * @return bool
+	 */
+	private function has_icons_field( $form ) {
+		foreach ( $form['fields'] ?? [] as $field ) {
+			if ( ( $field instanceof PaymentMethodsField || $field instanceof IssuersField ) && $field->is_icons_display_mode() ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Enqueue payment fields style.
+	 *
+	 * @link https://docs.gravityforms.com/gform_enqueue_scripts/
+	 *
+	 * @param array $form Form.
+	 * @return void
+	 */
+	private function enqueue_payment_fields_style( $form ) {
+		if ( $this->has_icons_field( $form ) ) {
+			\wp_enqueue_style( 'pronamic-pay-gravityforms-payment-fields' );
+		}
+	}
+
+	/**
+	 * Enqueue block editor style, for the form preview of the Gravity Forms block.
+	 *
+	 * @return void
+	 */
+	private function enqueue_block_editor_style() {
+		if ( \is_admin() ) {
+			\wp_enqueue_style( 'pronamic-pay-gravityforms-payment-fields' );
+		}
+	}
+
+	/**
+	 * Gravity Forms preview page styles.
+	 *
+	 * @link https://docs.gravityforms.com/gform_preview_styles/
+	 *
+	 * @param array $styles Style handles.
+	 * @param array $form   Form.
+	 * @return array
+	 */
+	private function preview_styles( $styles, $form ) {
+		if ( $this->has_icons_field( $form ) ) {
+			$styles[] = 'pronamic-pay-gravityforms-payment-fields';
+		}
+
+		return $styles;
 	}
 
 	/**

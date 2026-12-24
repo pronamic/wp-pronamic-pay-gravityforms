@@ -137,7 +137,8 @@ class PaymentData {
 			if ( ! RGFormsModel::is_field_hidden( $this->form, $field, [], $this->lead ) ) {
 				$method = RGFormsModel::get_field_value( $field );
 
-				return $method;
+				// The submitted value can be an array, that should not prevent the payment from starting.
+				return \is_array( $method ) ? null : $method;
 			}
 		}
 
@@ -157,7 +158,10 @@ class PaymentData {
 				continue;
 			}
 
-			return RGFormsModel::get_field_value( $field );
+			$issuer = RGFormsModel::get_field_value( $field );
+
+			// The submitted value can be an array, that should not prevent the payment from starting.
+			return \is_array( $issuer ) ? null : $issuer;
 		}
 
 		return null;

@@ -116,9 +116,13 @@ class Extension extends AbstractPluginIntegration {
 		// Admin.
 		if ( is_admin() ) {
 			Admin::bootstrap();
-		} else {
-			add_action( 'gform_pre_submission', $this->pre_submission( ... ) );
 		}
+
+		/*
+		 * Gravity Forms also processes submissions in the admin context, through
+		 * `admin-ajax.php` (AJAX submission method) and on `admin_init`.
+		 */
+		add_action( 'gform_pre_submission', $this->pre_submission( ... ) );
 
 		add_filter( 'pronamic_payment_source_url_' . self::SLUG, $this->source_url( ... ), 10, 2 );
 		add_filter( 'pronamic_subscription_source_url_' . self::SLUG, $this->subscription_source_url( ... ), 10, 2 );

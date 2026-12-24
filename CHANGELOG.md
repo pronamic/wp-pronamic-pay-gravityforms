@@ -6,6 +6,8 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.15.0] - 2026-12-24
+
 ### Changed
 
 - Changed the markup of the icon display modes of the payment method and issuer fields to the Gravity Forms choice markup and moved the inline styles to a stylesheet. Custom CSS for `.gfield_radio li` may need to be adjusted.
@@ -16,6 +18,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 - Fixed the layout, keyboard accessibility and selected state of the icon display modes of the payment method and issuer fields ([#77](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/77)).
 - Fixed translations being loaded before `init` on the form admin pages by the payment method and issuer fields ([#76](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/76)).
 - Fixed no payment being started for submissions through `admin-ajax.php` and `admin-post.php` ([#80](https://github.com/pronamic/wp-pronamic-pay-gravityforms/issues/80)).
+
+Full set of changes: [`4.14.0...4.15.0`][4.15.0]
+
+[4.15.0]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/v4.14.0...v4.15.0
 
 ## [4.14.0] - 2026-11-18
 
@@ -829,7 +835,7 @@ Full set of changes: [`4.3.0...4.4.0`][4.4.0]
 ## 1.0.0 - 2015-01-01
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/v4.14.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/v4.15.0...HEAD
 [4.3.0]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/4.2.2...4.3.0
 [4.2.2]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/4.2.1...4.2.2
 [4.2.1]: https://github.com/pronamic/wp-pronamic-pay-gravityforms/compare/4.2.0...4.2.1

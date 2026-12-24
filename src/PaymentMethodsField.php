@@ -84,8 +84,12 @@ class PaymentMethodsField extends GF_Field_Select {
 			add_filter( 'gform_pre_render', [ self::class, 'form_pre_render' ], 10, 3 );
 		}
 
-		// Admin.
-		if ( is_admin() ) {
+		/*
+		 * Admin, except for form submissions that Gravity Forms processes in the
+		 * admin context, for example through `admin-ajax.php`.
+		 */
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( is_admin() && ! isset( $_POST['gform_submit'] ) ) {
 			$this->inputType = 'checkbox';
 
 			/*
